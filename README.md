@@ -8,8 +8,8 @@
 
 <p>Regresión del exponente de Hurst sobre superficies fractales, en el navegador.</p>
 
-<p><b>Josue Angel Gomez</b><br/>
-Universidad Politécnica de Tulancingo · Tulancingo, Hidalgo</p>
+<p>Armando Delgadillo-Jiménez, Carina Toxqui-Quitl, Raúl Castro-Ortega,<br/>
+Aldo Aguilar-Vallejo, Alfonso Padilla-Vivanco, Anna Carbone</p>
 
 </div>
 
@@ -120,3 +120,8 @@ Desarrollado para el Laboratorio de Visión Computacional de la Universidad
 Politécnica de Tulancingo (UPT), Tulancingo, Hidalgo, con el modelo de
 RegFractNet entrenado en MATLAB. Diseño de interfaz alineado con el sistema de
 diseño de `optica-vision-web`.
+
+<div align="center">
+<br/>
+<img src="public/assets/lvc-upt.png" alt="LVC UPT" height="72" />
+</div>
