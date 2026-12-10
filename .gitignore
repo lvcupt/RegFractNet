@@ -1,0 +1,19 @@
+# dependencias
+node_modules/
+
+# compilado
+dist/
+
+# caché de TypeScript
+*.tsbuildinfo
+
+# variables de entorno
+.env
+.env.local
+
+# sistema operativo
+.DS_Store
+Thumbs.db
+
+# registros y temporales
+*.log

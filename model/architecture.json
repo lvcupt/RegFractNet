@@ -1,0 +1,329 @@
+{
+  "format": "regfractnet-weights/1",
+  "source": "red_dim_fractal_regression_v2.mat",
+  "input": {
+    "size": [
+      128,
+      128,
+      1
+    ],
+    "normalization": "zerocenter",
+    "mean": 127.4197006225586,
+    "nota": "AverageImage escalar: se resta a cada pixel."
+  },
+  "convs": [
+    {
+      "name": "conv_1",
+      "shape": [
+        9,
+        9,
+        1,
+        64
+      ],
+      "layout": "MATLAB column-major [kH, kW, C, F]",
+      "padding": "same",
+      "stride": 1,
+      "pool": {
+        "size": [
+          2,
+          2
+        ],
+        "stride": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "name": "conv_2",
+      "shape": [
+        9,
+        9,
+        64,
+        128
+      ],
+      "layout": "MATLAB column-major [kH, kW, C, F]",
+      "padding": "same",
+      "stride": 1,
+      "pool": {
+        "size": [
+          2,
+          2
+        ],
+        "stride": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "name": "conv_3",
+      "shape": [
+        7,
+        7,
+        128,
+        64
+      ],
+      "layout": "MATLAB column-major [kH, kW, C, F]",
+      "padding": "same",
+      "stride": 1,
+      "pool": {
+        "size": [
+          2,
+          2
+        ],
+        "stride": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "name": "conv_4",
+      "shape": [
+        7,
+        7,
+        64,
+        64
+      ],
+      "layout": "MATLAB column-major [kH, kW, C, F]",
+      "padding": "same",
+      "stride": 1,
+      "pool": {
+        "size": [
+          2,
+          2
+        ],
+        "stride": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "name": "conv_5",
+      "shape": [
+        9,
+        9,
+        64,
+        64
+      ],
+      "layout": "MATLAB column-major [kH, kW, C, F]",
+      "padding": "same",
+      "stride": 1,
+      "pool": {
+        "size": [
+          2,
+          2
+        ],
+        "stride": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "name": "conv_6",
+      "shape": [
+        9,
+        9,
+        64,
+        64
+      ],
+      "layout": "MATLAB column-major [kH, kW, C, F]",
+      "padding": "same",
+      "stride": 1,
+      "pool": null
+    }
+  ],
+  "bn": {
+    "epsilon": 0.00001,
+    "parametros": [
+      "bn0",
+      "bn1",
+      "bn2",
+      "bn3"
+    ]
+  },
+  "fc": {
+    "fc1": [
+      250,
+      1024
+    ],
+    "fc2": [
+      1,
+      250
+    ]
+  },
+  "output": {
+    "kind": "regression",
+    "size": 1,
+    "semantics": "Exponente de Hurst (H)"
+  },
+  "derived": {
+    "fractalDimension": "2 - H"
+  },
+  "tensors": {
+    "conv_1.W": {
+      "offset": 0,
+      "length": 5184
+    },
+    "conv_1.b": {
+      "offset": 5184,
+      "length": 64
+    },
+    "conv_1.bn0": {
+      "offset": 5248,
+      "length": 64
+    },
+    "conv_1.bn1": {
+      "offset": 5312,
+      "length": 64
+    },
+    "conv_1.bn2": {
+      "offset": 5376,
+      "length": 64
+    },
+    "conv_1.bn3": {
+      "offset": 5440,
+      "length": 64
+    },
+    "conv_2.W": {
+      "offset": 5504,
+      "length": 663552
+    },
+    "conv_2.b": {
+      "offset": 669056,
+      "length": 128
+    },
+    "conv_2.bn0": {
+      "offset": 669184,
+      "length": 128
+    },
+    "conv_2.bn1": {
+      "offset": 669312,
+      "length": 128
+    },
+    "conv_2.bn2": {
+      "offset": 669440,
+      "length": 128
+    },
+    "conv_2.bn3": {
+      "offset": 669568,
+      "length": 128
+    },
+    "conv_3.W": {
+      "offset": 669696,
+      "length": 401408
+    },
+    "conv_3.b": {
+      "offset": 1071104,
+      "length": 64
+    },
+    "conv_3.bn0": {
+      "offset": 1071168,
+      "length": 64
+    },
+    "conv_3.bn1": {
+      "offset": 1071232,
+      "length": 64
+    },
+    "conv_3.bn2": {
+      "offset": 1071296,
+      "length": 64
+    },
+    "conv_3.bn3": {
+      "offset": 1071360,
+      "length": 64
+    },
+    "conv_4.W": {
+      "offset": 1071424,
+      "length": 200704
+    },
+    "conv_4.b": {
+      "offset": 1272128,
+      "length": 64
+    },
+    "conv_4.bn0": {
+      "offset": 1272192,
+      "length": 64
+    },
+    "conv_4.bn1": {
+      "offset": 1272256,
+      "length": 64
+    },
+    "conv_4.bn2": {
+      "offset": 1272320,
+      "length": 64
+    },
+    "conv_4.bn3": {
+      "offset": 1272384,
+      "length": 64
+    },
+    "conv_5.W": {
+      "offset": 1272448,
+      "length": 331776
+    },
+    "conv_5.b": {
+      "offset": 1604224,
+      "length": 64
+    },
+    "conv_5.bn0": {
+      "offset": 1604288,
+      "length": 64
+    },
+    "conv_5.bn1": {
+      "offset": 1604352,
+      "length": 64
+    },
+    "conv_5.bn2": {
+      "offset": 1604416,
+      "length": 64
+    },
+    "conv_5.bn3": {
+      "offset": 1604480,
+      "length": 64
+    },
+    "conv_6.W": {
+      "offset": 1604544,
+      "length": 331776
+    },
+    "conv_6.b": {
+      "offset": 1936320,
+      "length": 64
+    },
+    "conv_6.bn0": {
+      "offset": 1936384,
+      "length": 64
+    },
+    "conv_6.bn1": {
+      "offset": 1936448,
+      "length": 64
+    },
+    "conv_6.bn2": {
+      "offset": 1936512,
+      "length": 64
+    },
+    "conv_6.bn3": {
+      "offset": 1936576,
+      "length": 64
+    },
+    "fc1.W": {
+      "offset": 1936640,
+      "length": 256000
+    },
+    "fc1.b": {
+      "offset": 2192640,
+      "length": 250
+    },
+    "fc.W": {
+      "offset": 2192890,
+      "length": 250
+    },
+    "fc.b": {
+      "offset": 2193140,
+      "length": 1
+    }
+  },
+  "totalFloats": 2193141
+}

@@ -1,0 +1,29 @@
+{
+  "name": "regfractnet-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "extract:model": "node scripts/extract-model.mjs",
+    "validate": "node scripts/validate.ts",
+    "predict": "node scripts/predict-image.mjs",
+    "make:tiff": "node scripts/make-tiff.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^0.469.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~5.7.0",
+    "vite": "^8.3.0"
+  }
+}
