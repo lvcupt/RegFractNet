@@ -26,6 +26,7 @@ import {
   type User,
 } from 'firebase/auth';
 import { useEffect, useState } from 'react';
+import { borrarSesionCompartida, importarSesion, publicarSesion } from './sso';
 
 const config = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -47,6 +48,9 @@ export function getFirebaseAuth() {
     throw new Error('Falta la configuración de Firebase (VITE_FIREBASE_*).');
   }
   if (!auth) {
+    // Antes de inicializar Auth: si otro subdominio dejó la sesión en la
+    // cookie compartida, se devuelve a localStorage para que Firebase la lea.
+    importarSesion();
     const app = getApps().length ? getApps()[0] : initializeApp(config);
     auth = getAuth(app);
   }
@@ -58,6 +62,7 @@ export function signIn(email: string, password: string) {
 }
 
 export function firebaseSignOut() {
+  borrarSesionCompartida();
   return signOut(getFirebaseAuth());
 }
 
@@ -73,7 +78,11 @@ export function useAuthUser(): User | null | undefined {
       setUser(null);
       return;
     }
-    return onAuthStateChanged(getFirebaseAuth(), (u) => setUser(u));
+    return onAuthStateChanged(getFirebaseAuth(), (u) => {
+      setUser(u);
+      // Con sesión, se deja la cookie para que la vean los demás subdominios.
+      if (u) publicarSesion();
+    });
   }, []);
 
   return user;

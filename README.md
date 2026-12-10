@@ -87,11 +87,13 @@ El sitio pide una sesión iniciada con las mismas cuentas que el sitio
 principal; sin ella no se monta la aplicación y solo aparece la pantalla de
 acceso con un enlace de vuelta.
 
-La sesión es por origen: el navegador guarda la sesión de cada dominio por
-separado, así que haber entrado en el sitio principal no basta aquí. Hay que
-iniciar sesión una vez en este dominio (se recuerda en adelante). Para
-compartirla de verdad habría que servir las dos aplicaciones bajo el mismo
-origen.
+La sesión se comparte entre subdominios de `lvcupt.cloud` con una cookie: al
+iniciar sesión, el registro que guarda Firebase se publica en una cookie del
+dominio padre, y los demás subdominios lo devuelven a su almacenamiento local
+antes de inicializar Auth. Basta con entrar una vez en cualquiera de ellos.
+
+En Vercel hay que definir `VITE_SSO_COOKIE_DOMAIN=.lvcupt.cloud`. En local se
+deja vacío: una cookie sin dominio vale para `localhost` en cualquier puerto.
 
 ## Modelo y scripts
 
