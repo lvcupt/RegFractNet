@@ -6,6 +6,7 @@ import { ViewerPanel } from './components/ViewerPanel';
 import { ResultsPanel } from './components/ResultsPanel';
 import { RegFractNet } from './lib/model';
 import { I18nProvider, useI18n } from './lib/i18n';
+import { AccessGate } from './components/AccessGate';
 import type { SurfaceImage, SurfaceResult } from './lib/types';
 
 function Workspace() {
@@ -159,7 +160,9 @@ function Workspace() {
 export default function App() {
   return (
     <I18nProvider>
-      <Workspace />
+      <AccessGate>
+        <Workspace />
+      </AccessGate>
     </I18nProvider>
   );
 }

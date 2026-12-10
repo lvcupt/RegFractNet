@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, LogOut } from 'lucide-react';
 import { useI18n } from '../lib/i18n';
 import { useNavbarVisibility } from '../hooks/useNavbarVisibility';
+import { firebaseSignOut, useAuthUser } from '../lib/firebase';
 
 /** Sitio del laboratorio. Se usa en el menú superior y en el pie. */
 export const HOME_URL = 'https://lvc-upt.vercel.app/#/';
@@ -10,6 +11,7 @@ export function Header() {
   const { t, theme } = useI18n();
   const visible = useNavbarVisibility();
   const [near, setNear] = useState(false);
+  const usuario = useAuthUser();
 
   const show = visible || near;
 
@@ -59,6 +61,19 @@ export function Header() {
                 className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-brand-500 transition-transform duration-300 group-hover:scale-x-100"
               />
             </a>
+
+            {usuario && (
+              <button
+                type="button"
+                onClick={() => void firebaseSignOut()}
+                className="ml-auto flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-500 transition hover:bg-slate-100 hover:text-ink dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                title={t.signOut}
+                aria-label={t.signOut}
+              >
+                <LogOut className="h-4 w-4" />
+                {t.signOut}
+              </button>
+            )}
           </div>
         </div>
       </header>

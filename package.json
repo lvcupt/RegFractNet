@@ -13,9 +13,10 @@
     "make:tiff": "node scripts/make-tiff.mjs"
   },
   "dependencies": {
+    "firebase": "^13.5.0",
+    "lucide-react": "^0.469.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "lucide-react": "^0.469.0"
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",

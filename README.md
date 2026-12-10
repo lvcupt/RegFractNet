@@ -75,6 +75,24 @@ npm run build    # compila a dist/
 npm run preview  # sirve lo compilado
 ```
 
+### Configuración
+
+Copia `.env.example` como `.env.local` y rellena los valores de Firebase
+(mismo proyecto que el sitio del laboratorio). En Vercel se configuran las
+mismas variables en *Settings → Environment Variables*.
+
+### Acceso
+
+El sitio pide una sesión iniciada con las mismas cuentas que el sitio
+principal; sin ella no se monta la aplicación y solo aparece la pantalla de
+acceso con un enlace de vuelta.
+
+La sesión es por origen: el navegador guarda la sesión de cada dominio por
+separado, así que haber entrado en el sitio principal no basta aquí. Hay que
+iniciar sesión una vez en este dominio (se recuerda en adelante). Para
+compartirla de verdad habría que servir las dos aplicaciones bajo el mismo
+origen.
+
 ## Modelo y scripts
 
 El modelo se extrae del `.mat` de MATLAB. Ese archivo no está en el repositorio

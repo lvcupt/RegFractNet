@@ -17,6 +17,17 @@ export const DICT = {
     affilPolito: 'Politecnico di Torino · Department of Applied Science and Technology (DISAT)',
     appName: 'RegFractNet',
 
+    accessTitle: 'Necesitas una sesión',
+    accessBody:
+      'RegFractNet usa las mismas cuentas que el sitio del laboratorio. Inicia sesión para continuar; si ya lo hiciste allí, tendrás que volver a entrar aquí.',
+    accessEmail: 'Correo',
+    accessPassword: 'Contraseña',
+    accessSubmit: 'Iniciar sesión',
+    accessGoHome: 'Ir al sitio principal',
+    accessError: 'No se pudo iniciar sesión. Revisa el correo y la contraseña.',
+    accessNotConfigured: 'La autenticación no está configurada en este entorno.',
+    signOut: 'Cerrar sesión',
+
     control: 'Control',
     upload: 'Cargar imagen',
     calculate: 'Calcular',
@@ -55,6 +66,17 @@ export const DICT = {
     affilUpt: 'Tulancingo Polytechnic University · Computer Vision Laboratory',
     affilPolito: 'Politecnico di Torino · Department of Applied Science and Technology (DISAT)',
     appName: 'RegFractNet',
+
+    accessTitle: 'Sign in required',
+    accessBody:
+      'RegFractNet uses the same accounts as the laboratory site. Sign in to continue; if you already did there, you will have to sign in again here.',
+    accessEmail: 'Email',
+    accessPassword: 'Password',
+    accessSubmit: 'Sign in',
+    accessGoHome: 'Go to the main site',
+    accessError: 'Could not sign in. Check your email and password.',
+    accessNotConfigured: 'Authentication is not configured in this environment.',
+    signOut: 'Sign out',
 
     control: 'Control',
     upload: 'Load Image',
