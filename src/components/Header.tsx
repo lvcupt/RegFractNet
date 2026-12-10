@@ -5,7 +5,7 @@ import { useNavbarVisibility } from '../hooks/useNavbarVisibility';
 import { firebaseSignOut, useAuthUser } from '../lib/firebase';
 
 /** Sitio del laboratorio. Se usa en el menú superior y en el pie. */
-export const HOME_URL = 'https://lvc-upt.vercel.app/#/';
+export const HOME_URL = 'https://www.lvcupt.cloud/';
 
 export function Header() {
   const { t, theme } = useI18n();
