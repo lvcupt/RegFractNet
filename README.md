@@ -1,12 +1,27 @@
-# RegFractNet Web
+<div align="center">
 
-Regresión del exponente de Hurst sobre superficies fractales, en el navegador.
-Subes una imagen (TIFF, PNG o JPG), la red la analiza y devuelve **H** y la
-**dimensión fractal** de la superficie, `Df = 2 − H`.
+<img src="public/assets/LogoUPT.png" alt="Universidad Politécnica de Tulancingo" height="84" />
+&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="public/assets/LogoPOLITO.png" alt="Politecnico di Torino" height="84" />
 
-Es la versión web de RegFractNet, la red entrenada en MATLAB por el Laboratorio
-de Visión Computacional de la UPT. Todo el cálculo corre en el navegador: la
-imagen no se sube a ningún servidor.
+<h1>RegFractNet Web</h1>
+
+<p>Regresión del exponente de Hurst sobre superficies fractales, en el navegador.</p>
+
+<p><b>Josue Angel Gomez</b><br/>
+Universidad Politécnica de Tulancingo · Tulancingo, Hidalgo</p>
+
+</div>
+
+---
+
+Regresión del exponente de Hurst sobre superficies fractales, directamente en el
+navegador. Subes una imagen (TIFF, PNG o JPG), la red la analiza y devuelve **H**
+y la **dimensión fractal** de la superficie, `Df = 2 − H`.
+
+Es la versión web de RegFractNet, la red entrenada en MATLAB en el Laboratorio de
+Visión Computacional de la UPT. Todo el cálculo corre en el navegador: la imagen
+no se sube a ningún servidor.
 
 ## Qué hace
 
@@ -19,8 +34,8 @@ imagen no se sube a ningún servidor.
 
 ## El modelo
 
-RegFractNet es una CNN de regresión definida en
-`CNN_fbm_carpetas_regresion.m` (script de entrenamiento del laboratorio):
+RegFractNet es una CNN de regresión definida en `CNN_fbm_carpetas_regresion.m`,
+el script de entrenamiento del laboratorio:
 
 | Bloque | Capa | Salida |
 |---|---|---|
@@ -33,12 +48,21 @@ RegFractNet es una CNN de regresión definida en
 | conv_6 | 9×9, 64 filtros + BN + ReLU | 4×4×64 |
 | fc | 250 → 1 | H |
 
-Son **2.193.141 pesos**. La entrada se normaliza restando el `AverageImage`
-del entrenamiento (127.42), es decir, se trabaja en la escala 0–255 original
-de la imagen, no en [0, 1].
+Son **2.193.141 pesos**. La entrada se normaliza restando el `AverageImage` del
+entrenamiento (127.42), así que se trabaja en la escala 0–255 original de la
+imagen, no en [0, 1].
 
-Precisión medida contra las etiquetas del conjunto de datos: error absoluto
-medio de **~0,05** en H (muestra pequeña; 2 s por imagen).
+### Precisión
+
+Sobre imágenes del propio conjunto de datos, con H conocido:
+
+| H real | Predicho |
+|---|---|
+| 0.30 | 0.3462 |
+| 0.50 | 0.4722 |
+| 0.70 | 0.6458 |
+
+Error absoluto medio ≈ **0,05** en H (muestra pequeña; ~1 s por imagen).
 
 ## Uso
 
@@ -53,8 +77,8 @@ npm run preview  # sirve lo compilado
 
 ## Modelo y scripts
 
-El modelo se extrae del `.mat` de MATLAB. Ese archivo no está en el
-repositorio (es material del laboratorio); los tensores ya extraídos sí:
+El modelo se extrae del `.mat` de MATLAB. Ese archivo no está en el repositorio
+(es material del laboratorio); los tensores ya extraídos sí:
 
 ```
 model/architecture.json   formas, orden de los parámetros y offsets
@@ -93,6 +117,6 @@ scripts/         extracción, validación y utilidades
 ## Créditos
 
 Desarrollado para el Laboratorio de Visión Computacional de la Universidad
-Politécnica de Tlaxcala (UPT), con el modelo de RegFractNet entrenado en
-MATLAB. Diseño de interfaz alineado con el sistema de diseño de
-`optica-vision-web`.
+Politécnica de Tulancingo (UPT), Tulancingo, Hidalgo, con el modelo de
+RegFractNet entrenado en MATLAB. Diseño de interfaz alineado con el sistema de
+diseño de `optica-vision-web`.
